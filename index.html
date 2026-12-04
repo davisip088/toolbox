@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOLBOX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#f5f6ff;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px 25px}
+h1{font-size:48px;margin:0;color:#a78bfa}
+header p{color:#aab1c5}
+.search{display:block;width:90%;max-width:500px;margin:20px auto;padding:15px;border-radius:12px;border:1px solid #343b55;background:#151c2e;color:white;font-size:16px}
+main{width:92%;max-width:1000px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#151c2e;padding:22px;border:1px solid #303952;border-radius:18px}
+.card h2{color:#a78bfa;margin-top:0}
+input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid #39435e;background:#0b1222;color:white;font-size:15px}
+button{background:#8b5cf6;color:white;border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-size:15px;margin-top:7px}
+button:hover{background:#7040d5}
+.result{color:#67e8f9;overflow-wrap:anywhere;margin-top:12px}
+ul{padding-left:20px}
+li{margin:10px 0}
+footer{text-align:center;padding:30px;color:#77819b}
+</style>
+</head>
+<body>
+<header>
+<h1>TOOLBOX</h1>
+<p>Užitečné nástroje na jednom místě</p>
+</header>
+<input class="search" id="search" placeholder="🔎 Hledat nástroj..." oninput="filterCards()">
+<main id="tools">
+<section class="card">
+<h2>🧮 Kalkulačka</h2>
+<input id="calc" placeholder="Např. 25*4+10">
+<button onclick="calculate()">Spočítat</button>
+<div class="result" id="calcResult"></div>
+</section>
+<section class="card">
+<h2>📝 Počítadlo textu</h2>
+<textarea id="text" rows="4" placeholder="Napiš nebo vlož text..." oninput="countText()"></textarea>
+<div class="result" id="countResult">Slova: 0 | Znaky: 0</div>
+</section>
+<section class="card">
+<h2>💡 Generátor nápadů</h2>
+<button onclick="idea()">Vygenerovat nápad</button>
+<div class="result" id="ideaResult"></div>
+</section>
+<section class="card">
+<h2>✅ Seznam úkolů</h2>
+<input id="task" placeholder="Nový úkol...">
+<button onclick="addTask()">Přidat úkol</button>
+<ul id="tasks"></ul>
+</section>
+<section class="card">
+<h2>📏 Převod délky</h2>
+<input id="meters" type="number" placeholder="Zadej metry">
+<button onclick="convert()">Převést na centimetry</button>
+<div class="result" id="convertResult"></div>
+</section>
+<section class="card">
+<h2>🔐 Generátor hesel</h2>
+<button onclick="password()">Vytvořit heslo</button>
+<div class="result" id="passwordResult"></div>
+</section>
+</main>
+<footer>TOOLBOX © 2026</footer>
+<script>
+function calculate(){
+let v=document.getElementById('calc').value;
+if(!/^[0-9+\-*/().\s]+$/.test(v)){document.getElementById('calcResult').textContent='Neplatný příklad';return}
+try{let r=Function('"use strict";return ('+v+')')();document.getElementById('calcResult').textContent=Number.isFinite(r)?'Výsledek: '+r:'Neplatný výsledek'}catch(e){document.getElementById('calcResult').textContent='Chybný příklad'}
+}
+function countText(){
+let t=document.getElementById('text').value;
+let words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('countResult').textContent='Slova: '+words+' | Znaky: '+t.length;
+}
+let ideas=['Vytvoř si vlastní web','Nauč se nový program','Vyzkoušej nový recept','Udělej si pořádek na ploše','Vymysli nový projekt','Natoč krátké video'];
+function idea(){document.getElementById('ideaResult').textContent=ideas[Math.floor(Math.random()*ideas.length)]}
+function addTask(){
+let input=document.getElementById('task');
+if(!input.value.trim())return;
+let li=document.createElement('li');
+li.textContent=input.value+' ';
+let b=document.createElement('button');b.textContent='Hotovo';b.onclick=()=>li.remove();
+li.appendChild(b);document.getElementById('tasks').appendChild(li);input.value='';
+}
+function convert(){
+let v=Number(document.getElementById('meters').value);
+document.getElementById('convertResult').textContent=Number.isFinite(v)?v*100+' cm':'Zadej číslo';
+}
+function password(){
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+let p='';for(let i=0;i<16;i++)p+=chars[Math.floor(Math.random()*chars.length)];
+document.getElementById('passwordResult').textContent=p;
+}
+function filterCards(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');
+}
+</script>
+</body>
+</html>
