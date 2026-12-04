@@ -4,102 +4,869 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOOLBOX</title>
+<meta name="theme-color" content="#090914">
+<meta name="description" content="TOOLBOX – moderní kolekce užitečných online nástrojů.">
+<title>TOOLBOX — Your Digital Space</title>
+
 <style>
+:root{
+  --bg:#090914;
+  --panel:#121326;
+  --panel2:#191a32;
+  --border:rgba(255,255,255,.09);
+  --text:#f5f4ff;
+  --muted:#a3a2bd;
+  --purple:#9b7bff;
+  --cyan:#5ee7ff;
+  --pink:#ff75c3;
+  --green:#6fffc1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f5f6ff;font-family:Arial,sans-serif}
-header{text-align:center;padding:45px 15px 25px}
-h1{font-size:48px;margin:0;color:#a78bfa}
-header p{color:#aab1c5}
-.search{display:block;width:90%;max-width:500px;margin:20px auto;padding:15px;border-radius:12px;border:1px solid #343b55;background:#151c2e;color:white;font-size:16px}
-main{width:92%;max-width:1000px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#151c2e;padding:22px;border:1px solid #303952;border-radius:18px}
-.card h2{color:#a78bfa;margin-top:0}
-input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid #39435e;background:#0b1222;color:white;font-size:15px}
-button{background:#8b5cf6;color:white;border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-size:15px;margin-top:7px}
-button:hover{background:#7040d5}
-.result{color:#67e8f9;overflow-wrap:anywhere;margin-top:12px}
-ul{padding-left:20px}
-li{margin:10px 0}
-footer{text-align:center;padding:30px;color:#77819b}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(119,74,255,.20),transparent 35%),
+    radial-gradient(ellipse at 90% 30%,rgba(36,193,255,.13),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,80,180,.09),transparent 35%);
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:45px 45px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+
+/* NAVIGATION */
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(9,9,20,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-size:23px;
+  font-weight:950;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#fff,var(--purple),var(--cyan));
+  color:transparent;
+  background-clip:text;
+}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:white}
+.nav-button{
+  border:1px solid rgba(155,123,255,.5);
+  background:rgba(155,123,255,.13);
+  color:white;
+  padding:10px 16px;
+  border-radius:12px;
+}
+
+/* HERO */
+.hero{
+  min-height:460px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:75px 10px 60px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.045);
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:12px;
+  color:#d5caff;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+.hero h1{
+  font-size:clamp(54px,10vw,100px);
+  line-height:1;
+  margin:25px 0 15px;
+  font-weight:1000;
+  letter-spacing:-5px;
+  background:linear-gradient(110deg,#fff 10%,#b49aff 45%,#60e8ff 85%);
+  color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(145,110,255,.22));
+}
+.hero p{
+  max-width:560px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:16px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.primary-btn,.secondary-btn{
+  border-radius:13px;
+  padding:14px 21px;
+  font-weight:750;
+  border:1px solid transparent;
+  transition:.2s;
+}
+.primary-btn{
+  color:#100d20;
+  background:linear-gradient(100deg,#b49aff,#69e7ff);
+  box-shadow:0 0 25px rgba(140,110,255,.22);
+}
+.secondary-btn{
+  color:white;
+  background:rgba(255,255,255,.06);
+  border-color:var(--border);
+}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+
+/* QUICK STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:0 auto 65px;
+}
+.stat{
+  text-align:center;
+  padding:20px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.035);
+  border-radius:17px;
+}
+.stat strong{display:block;font-size:25px;color:#c5b3ff}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* SECTIONS */
+.section{padding:30px 0 75px}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:25px;
+}
+.section-heading h2{font-size:29px;margin:0 0 8px}
+.section-heading p{margin:0;color:var(--muted);font-size:13px}
+.section-label{
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:9px;
+}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:22px}
+.search-wrap span{
+  position:absolute;left:16px;top:14px;
+}
+.search{
+  width:100%;
+  padding:15px 18px 15px 45px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:white;
+  background:rgba(255,255,255,.045);
+  outline:none;
+}
+.search:focus{border-color:var(--purple)}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.category{
+  border:1px solid var(--border);
+  color:var(--muted);
+  background:rgba(255,255,255,.035);
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:12px;
+}
+.category.active,.category:hover{
+  background:rgba(155,123,255,.17);
+  border-color:var(--purple);
+  color:white;
+}
+
+/* TOOL CARDS */
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.tool-card{
+  min-width:0;
+  position:relative;
+  overflow:hidden;
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(27,27,51,.94),rgba(15,16,31,.94));
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.tool-card:before{
+  content:"";
+  position:absolute;
+  width:130px;height:130px;
+  right:-65px;top:-65px;
+  border-radius:50%;
+  background:var(--glow,rgba(155,123,255,.2));
+  filter:blur(30px);
+  pointer-events:none;
+}
+.tool-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(155,123,255,.55);
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+}
+.tool-icon{
+  width:47px;height:47px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  font-size:23px;
+  background:rgba(155,123,255,.14);
+  margin-bottom:17px;
+}
+.tool-card h3{margin:0 0 8px;font-size:17px}
+.tool-card p{color:var(--muted);font-size:12px;line-height:1.6;min-height:37px}
+.tool-content{margin-top:15px}
+.field{
+  width:100%;
+  background:#0b0c1a;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  color:white;
+  outline:none;
+  margin:5px 0;
+}
+.field:focus{border-color:var(--purple)}
+textarea.field{resize:vertical;min-height:90px}
+.tool-btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  color:#fff;
+  background:linear-gradient(100deg,#7958dc,#477fcf);
+  font-size:12px;
+  font-weight:750;
+  margin-top:7px;
+  transition:.2s;
+}
+.tool-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.result{
+  color:var(--cyan);
+  font-size:13px;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  margin-top:12px;
+}
+.small-muted{font-size:11px;color:var(--muted)}
+.row-fields{display:flex;gap:7px}
+.row-fields>*{min-width:0;flex:1}
+.task-list{list-style:none;padding:0;margin:12px 0 0}
+.task-list li{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 0;border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+.task-list li span{flex:1;overflow-wrap:anywhere}
+.task-list li.done span{text-decoration:line-through;color:#777}
+.delete-btn{padding:5px 8px;background:#3a2034;color:#ff9bcf;border:0;border-radius:7px}
+.copy-btn{background:rgba(94,231,255,.12);color:var(--cyan);border:1px solid rgba(94,231,255,.25)}
+
+/* PRO */
+.pro-section{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(176,143,255,.32);
+  border-radius:25px;
+  padding:40px;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(84,202,255,.18),transparent 40%),
+    radial-gradient(ellipse at 5% 90%,rgba(172,100,255,.2),transparent 45%),
+    #141328;
+}
+.pro-section h2{font-size:34px;margin:12px 0}
+.pro-section>p{color:var(--muted);line-height:1.7;max-width:570px}
+.pro-tag{
+  display:inline-block;
+  color:#171025;
+  background:linear-gradient(90deg,#d7baff,#7beaff);
+  border-radius:30px;
+  padding:7px 12px;
+  font-weight:900;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.pro-card{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.045);
+  border-radius:17px;
+  padding:22px;
+}
+.pro-card h3{margin:0 0 10px}
+.pro-card p{color:var(--muted);font-size:12px;line-height:1.7}
+.pro-price{font-size:25px;font-weight:900;color:#cbbaff}
+.pro-note{font-size:11px!important;color:#aaa!important}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:35px 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+footer strong{color:#d2c4ff}
+.clock{font-variant-numeric:tabular-nums;color:var(--cyan)}
+.toast{
+  position:fixed;
+  bottom:22px;left:50%;
+  transform:translate(-50%,20px);
+  background:#24213e;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 18px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:50;
+  font-size:13px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+
+@media(max-width:850px){
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .hero{min-height:390px;padding-top:55px}
+  .hero h1{letter-spacing:-3px}
+  .stats{gap:7px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:20px}
+  .stat span{font-size:10px}
+  .tools-grid{grid-template-columns:1fr}
+  .section-heading h2{font-size:24px}
+  .pro-section{padding:25px 18px}
+  .pro-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>TOOLBOX</h1>
-<p>Užitečné nástroje na jednom místě</p>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">TOOLBOX<span style="color:#5ee7ff">.</span></a>
+    <div class="nav-links">
+      <a href="#home">Domů</a>
+      <a href="#tools">Nástroje</a>
+      <a href="#pro">PRO</a>
+    </div>
+    <a class="nav-button" href="#tools">Otevřít nástroje ↗</a>
+  </div>
+</nav>
+
+<header class="hero container" id="home">
+  <div class="eyebrow"><span class="live-dot"></span> YOUR DIGITAL TOOL SPACE</div>
+  <h1>TOOLBOX.</h1>
+  <p>Všechno, co potřebuješ, na jednom místě. Chytré nástroje, jednoduché používání a moderní digitální prostředí.</p>
+  <div class="hero-actions">
+    <a href="#tools" class="primary-btn">Prozkoumat nástroje →</a>
+    <a href="#pro" class="secondary-btn">Objevit PRO ✦</a>
+  </div>
 </header>
-<input class="search" id="search" placeholder="🔎 Hledat nástroj..." oninput="filterCards()">
-<main id="tools">
-<section class="card">
-<h2>🧮 Kalkulačka</h2>
-<input id="calc" placeholder="Např. 25*4+10">
-<button onclick="calculate()">Spočítat</button>
-<div class="result" id="calcResult"></div>
+
+<div class="container stats">
+  <div class="stat"><strong>10+</strong><span>Užitečných funkcí</span></div>
+  <div class="stat"><strong>24/7</strong><span>Dostupné online</span></div>
+  <div class="stat"><strong class="clock" id="clock">--:--</strong><span>Aktuální čas</span></div>
+</div>
+
+<main class="container">
+
+<section class="section" id="tools">
+  <div class="section-heading">
+    <div>
+      <div class="section-label">YOUR WORKSPACE</div>
+      <h2>Všechny nástroje</h2>
+      <p>Vyber si nástroj a začni ho používat.</p>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <span>🔎</span>
+    <input class="search" id="search" placeholder="Hledat nástroj..." oninput="filterTools()">
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="setCategory('all',this)">Vše</button>
+    <button class="category" onclick="setCategory('text',this)">Text</button>
+    <button class="category" onclick="setCategory('math',this)">Matematika</button>
+    <button class="category" onclick="setCategory('life',this)">Produktivita</button>
+    <button class="category" onclick="setCategory('fun',this)">Zábava</button>
+  </div>
+
+  <div class="tools-grid" id="toolsGrid">
+
+    <article class="tool-card" data-category="math" data-name="kalkulačka matematika počítání">
+      <div class="tool-icon">🧮</div>
+      <h3>Rychlá kalkulačka</h3>
+      <p>Spočítej jednoduché matematické příklady.</p>
+      <div class="tool-content">
+        <input class="field" id="calcInput" placeholder="Např. 125 * 8 + 20">
+        <button class="tool-btn" onclick="calculate()">Spočítat</button>
+        <div class="result" id="calcResult">Výsledek se zobrazí zde.</div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="text" data-name="počítadlo textu slova znaky">
+      <div class="tool-icon">📝</div>
+      <h3>Počítadlo textu</h3>
+      <p>Počet slov, znaků a přibližná doba čtení.</p>
+      <div class="tool-content">
+        <textarea class="field" id="counterInput" placeholder="Napiš nebo vlož text..." oninput="countText()"></textarea>
+        <div class="result" id="counterResult">Slova: 0 · Znaky: 0</div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="fun" data-name="generátor nápadů inspirace">
+      <div class="tool-icon">💡</div>
+      <h3>Generátor nápadů</h3>
+      <p>Potřebuješ inspiraci? Vygeneruj si nový nápad.</p>
+      <div class="tool-content">
+        <button class="tool-btn" onclick="generateIdea()">Nový nápad ✨</button>
+        <div class="result" id="ideaResult">Čeká na tvůj první nápad...</div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="life" data-name="úkoly seznam todo produktivita">
+      <div class="tool-icon">✅</div>
+      <h3>Můj seznam úkolů</h3>
+      <p>Plánuj si den a označuj dokončené úkoly.</p>
+      <div class="tool-content">
+        <input class="field" id="taskInput" placeholder="Co musíš udělat?">
+        <button class="tool-btn" onclick="addTask()">+ Přidat úkol</button>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="math" data-name="převodník jednotek délka">
+      <div class="tool-icon">📏</div>
+      <h3>Převodník délky</h3>
+      <p>Převáděj metry, centimetry, kilometry a milimetry.</p>
+      <div class="tool-content">
+        <input class="field" type="number" id="lengthValue" placeholder="Zadej hodnotu">
+        <div class="row-fields">
+          <select class="field" id="lengthFrom">
+            <option value="1">Metry</option>
+            <option value="0.01">Centimetry</option>
+            <option value="1000">Kilometry</option>
+            <option value="0.001">Milimetry</option>
+          </select>
+          <select class="field" id="lengthTo">
+            <option value="0.01">Centimetry</option>
+            <option value="1">Metry</option>
+            <option value="1000">Kilometry</option>
+            <option value="0.001">Milimetry</option>
+          </select>
+        </div>
+        <button class="tool-btn" onclick="convertLength()">Převést</button>
+        <div class="result" id="lengthResult"></div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="fun" data-name="generátor hesel bezpečnost">
+      <div class="tool-icon">🔐</div>
+      <h3>Generátor hesel</h3>
+      <p>Vytvoř si náhodné heslo přímo ve svém zařízení.</p>
+      <div class="tool-content">
+        <label class="small-muted">Délka hesla: <span id="passLengthLabel">16</span></label>
+        <input class="field" type="range" min="8" max="32" value="16" id="passLength" oninput="document.getElementById('passLengthLabel').textContent=this.value">
+        <button class="tool-btn" onclick="generatePassword()">Vytvořit heslo</button>
+        <div class="result" id="passwordResult"></div>
+        <button class="tool-btn copy-btn" onclick="copyPassword()">Kopírovat</button>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="text" data-name="poznámky zápisky text">
+      <div class="tool-icon">📒</div>
+      <h3>Moje poznámky</h3>
+      <p>Ulož si krátké poznámky v tomto prohlížeči.</p>
+      <div class="tool-content">
+        <textarea class="field" id="notesInput" placeholder="Tvoje poznámka..."></textarea>
+        <button class="tool-btn" onclick="saveNotes()">Uložit poznámky</button>
+        <div class="result" id="notesStatus"></div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="life" data-name="stopky časovač pomodoro soustředění">
+      <div class="tool-icon">⏱️</div>
+      <h3>Časovač soustředění</h3>
+      <p>Vyhraď si čas na učení nebo práci.</p>
+      <div class="tool-content">
+        <div class="result" id="timerDisplay" style="font-size:32px;font-weight:900">25:00</div>
+        <div class="row-fields">
+          <button class="tool-btn" onclick="startTimer()">Start</button>
+          <button class="tool-btn" onclick="pauseTimer()">Pauza</button>
+          <button class="tool-btn" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="fun" data-name="rozhodovač náhodně ano ne">
+      <div class="tool-icon">🎲</div>
+      <h3>Rozhodovač</h3>
+      <p>Nemůžeš se rozhodnout? Nech to na náhodě.</p>
+      <div class="tool-content">
+        <input class="field" id="choiceA" placeholder="Možnost A">
+        <input class="field" id="choiceB" placeholder="Možnost B">
+        <button class="tool-btn" onclick="chooseOption()">Rozhodni za mě</button>
+        <div class="result" id="choiceResult"></div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="text" data-name="velká malá písmena text">
+      <div class="tool-icon">🔠</div>
+      <h3>Změna písmen</h3>
+      <p>Převeď text na velká nebo malá písmena.</p>
+      <div class="tool-content">
+        <textarea class="field" id="caseInput" placeholder="Napiš text..."></textarea>
+        <div class="row-fields">
+          <button class="tool-btn" onclick="changeCase('upper')">VELKÁ</button>
+          <button class="tool-btn" onclick="changeCase('lower')">malá</button>
+        </div>
+        <div class="result" id="caseResult"></div>
+      </div>
+    </article>
+
+    <article class="tool-card" data-category="life" data-name="datum kalendář dnešek">
+      <div class="tool-icon">📅</div>
+      <h3>Dnešní datum</h3>
+      <p>Rychlý přehled aktuálního data a dne.</p>
+      <div class="tool-content">
+        <div class="result" id="dateDisplay" style="font-size:20px"></div>
+        <div class="small-muted">Datum podle nastavení tvého zařízení.</div>
+      </div>
+    </article>
+
+  </div>
+  <div class="empty" id="emptyMessage">Žádný nástroj nebyl nalezen.</div>
 </section>
-<section class="card">
-<h2>📝 Počítadlo textu</h2>
-<textarea id="text" rows="4" placeholder="Napiš nebo vlož text..." oninput="countText()"></textarea>
-<div class="result" id="countResult">Slova: 0 | Znaky: 0</div>
+
+<section class="section" id="pro">
+  <div class="pro-section">
+    <span class="pro-tag">✦ TOOLBOX PRO</span>
+    <h2>Víc možností. Více prostoru.</h2>
+    <p>Prémiová verze TOOLBOXU je plánovaná jako rozšíření s dalšími funkcemi a možnostmi přizpůsobení.</p>
+
+    <div class="pro-grid">
+      <div class="pro-card">
+        <h3>🌙 FREE</h3>
+        <div class="pro-price">0 Kč</div>
+        <p>✓ Základní nástroje<br>✓ Používání bez účtu<br>✓ Ukládání poznámek v prohlížeči</p>
+        <span class="small-muted">Dostupné nyní</span>
+      </div>
+      <div class="pro-card">
+        <h3>💎 PRO</h3>
+        <div class="pro-price">Připravujeme</div>
+        <p>✦ Další pokročilé nástroje<br>✦ Více možností přizpůsobení<br>✦ Nové funkce a rozšíření</p>
+        <span class="pro-note">Ukázková nabídka. Žádné platby ani objednávky zatím neprobíhají.</span>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="card">
-<h2>💡 Generátor nápadů</h2>
-<button onclick="idea()">Vygenerovat nápad</button>
-<div class="result" id="ideaResult"></div>
-</section>
-<section class="card">
-<h2>✅ Seznam úkolů</h2>
-<input id="task" placeholder="Nový úkol...">
-<button onclick="addTask()">Přidat úkol</button>
-<ul id="tasks"></ul>
-</section>
-<section class="card">
-<h2>📏 Převod délky</h2>
-<input id="meters" type="number" placeholder="Zadej metry">
-<button onclick="convert()">Převést na centimetry</button>
-<div class="result" id="convertResult"></div>
-</section>
-<section class="card">
-<h2>🔐 Generátor hesel</h2>
-<button onclick="password()">Vytvořit heslo</button>
-<div class="result" id="passwordResult"></div>
-</section>
+
 </main>
-<footer>TOOLBOX © 2026</footer>
+
+<footer>
+  <div class="container">
+    <strong>TOOLBOX.</strong> — Your Digital Space<br><br>
+    Vytvořeno jako osobní projekt · 2026<br>
+    <span class="small-muted">Některé funkce ukládají data pouze do tohoto prohlížeče.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
 <script>
+/* POMOCNÉ FUNKCE */
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+/* VYHLEDÁVÁNÍ A KATEGORIE */
+let currentCategory="all";
+function filterTools(){
+  const q=document.getElementById("search").value.toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".tool-card").forEach(card=>{
+    const matchesText=(card.dataset.name+" "+card.innerText).toLowerCase().includes(q);
+    const matchesCategory=currentCategory==="all"||card.dataset.category===currentCategory;
+    const show=matchesText&&matchesCategory;
+    card.style.display=show?"":"none";
+    if(show)visible++;
+  });
+  document.getElementById("emptyMessage").style.display=visible?"none":"block";
+}
+function setCategory(category,button){
+  currentCategory=category;
+  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterTools();
+}
+
+/* KALKULAČKA */
 function calculate(){
-let v=document.getElementById('calc').value;
-if(!/^[0-9+\-*/().\s]+$/.test(v)){document.getElementById('calcResult').textContent='Neplatný příklad';return}
-try{let r=Function('"use strict";return ('+v+')')();document.getElementById('calcResult').textContent=Number.isFinite(r)?'Výsledek: '+r:'Neplatný výsledek'}catch(e){document.getElementById('calcResult').textContent='Chybný příklad'}
+  const input=document.getElementById("calcInput").value.trim();
+  const result=document.getElementById("calcResult");
+  if(!input){result.textContent="Nejdřív zadej příklad.";return}
+  if(!/^[0-9+\-*/().%\s]+$/.test(input)){
+    result.textContent="Použij pouze čísla a matematická znaménka.";
+    return;
+  }
+  try{
+    const value=Function('"use strict";return ('+input+')')();
+    result.textContent=Number.isFinite(value)?"Výsledek: "+value:"Tento příklad nelze spočítat.";
+  }catch(e){
+    result.textContent="Zkontroluj zadaný příklad.";
+  }
 }
+
+/* POČÍTADLO TEXTU */
 function countText(){
-let t=document.getElementById('text').value;
-let words=t.trim()?t.trim().split(/\s+/).length:0;
-document.getElementById('countResult').textContent='Slova: '+words+' | Znaky: '+t.length;
+  const t=document.getElementById("counterInput").value;
+  const words=t.trim()?t.trim().split(/\s+/).length:0;
+  const chars=t.length;
+  const noSpaces=t.replace(/\s/g,"").length;
+  const minutes=words?Math.max(1,Math.ceil(words/200)):0;
+  document.getElementById("counterResult").textContent=
+    "Slova: "+words+" · Znaky: "+chars+" · Bez mezer: "+noSpaces+" · Čtení: "+minutes+" min";
 }
-let ideas=['Vytvoř si vlastní web','Nauč se nový program','Vyzkoušej nový recept','Udělej si pořádek na ploše','Vymysli nový projekt','Natoč krátké video'];
-function idea(){document.getElementById('ideaResult').textContent=ideas[Math.floor(Math.random()*ideas.length)]}
+
+/* GENERÁTOR NÁPADŮ */
+const ideas=[
+  "Vytvoř si vlastní mini web.",
+  "Nauč se novou klávesovou zkratku.",
+  "Udělej si pořádek v počítači.",
+  "Vymysli nový projekt.",
+  "Natoč krátké kreativní video.",
+  "Vyzkoušej nový grafický styl.",
+  "Napiš seznam svých cílů.",
+  "Nauč se něco nového o technologiích.",
+  "Vytvoř si vlastní logo.",
+  "Vylepši nějakou část svého pokoje.",
+  "Zkus naprogramovat malou hru.",
+  "Vytvoř si vlastní tapetu."
+];
+function generateIdea(){
+  const idea=ideas[Math.floor(Math.random()*ideas.length)];
+  document.getElementById("ideaResult").textContent=idea;
+}
+
+/* ÚKOLY */
+let tasks=[];
+try{tasks=JSON.parse(localStorage.getItem("toolbox_tasks")||"[]")}catch(e){tasks=[]}
+function saveTasks(){
+  try{localStorage.setItem("toolbox_tasks",JSON.stringify(tasks))}
+  catch(e){toast("Úkol se nepodařilo uložit.");}
+}
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  list.innerHTML="";
+  tasks.forEach((task,index)=>{
+    const li=document.createElement("li");
+    if(task.done)li.classList.add("done");
+    const check=document.createElement("input");
+    check.type="checkbox";
+    check.checked=task.done;
+    check.setAttribute("aria-label","Označit úkol jako hotový");
+    check.onchange=()=>{
+      tasks[index].done=check.checked;
+      saveTasks();renderTasks();
+    };
+    const label=document.createElement("span");
+    label.textContent=task.text;
+    const del=document.createElement("button");
+    del.className="delete-btn";
+    del.textContent="×";
+    del.setAttribute("aria-label","Smazat úkol");
+    del.onclick=()=>{
+      tasks.splice(index,1);saveTasks();renderTasks();
+    };
+    li.append(check,label,del);
+    list.appendChild(li);
+  });
+}
 function addTask(){
-let input=document.getElementById('task');
-if(!input.value.trim())return;
-let li=document.createElement('li');
-li.textContent=input.value+' ';
-let b=document.createElement('button');b.textContent='Hotovo';b.onclick=()=>li.remove();
-li.appendChild(b);document.getElementById('tasks').appendChild(li);input.value='';
+  const input=document.getElementById("taskInput");
+  const text=input.value.trim();
+  if(!text){toast("Nejdřív napiš úkol.");return}
+  tasks.push({text,done:false});
+  input.value="";
+  saveTasks();renderTasks();
+  toast("Úkol přidán.");
 }
-function convert(){
-let v=Number(document.getElementById('meters').value);
-document.getElementById('convertResult').textContent=Number.isFinite(v)?v*100+' cm':'Zadej číslo';
+renderTasks();
+
+/* PŘEVODNÍK */
+function convertLength(){
+  const value=Number(document.getElementById("lengthValue").value);
+  if(document.getElementById("lengthValue").value.trim()===""){
+    document.getElementById("lengthResult").textContent="Zadej číslo.";
+    return;
+  }
+  const from=Number(document.getElementById("lengthFrom").value);
+  const to=Number(document.getElementById("lengthTo").value);
+  const result=value*from/to;
+  document.getElementById("lengthResult").textContent="Výsledek: "+Number(result.toPrecision(10));
 }
-function password(){
-let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
-let p='';for(let i=0;i<16;i++)p+=chars[Math.floor(Math.random()*chars.length)];
-document.getElementById('passwordResult').textContent=p;
+
+/* GENERÁTOR HESLA */
+let lastPassword="";
+function generatePassword(){
+  const length=Number(document.getElementById("passLength").value);
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+  let output="";
+  try{
+    const values=new Uint32Array(length);
+    crypto.getRandomValues(values);
+    for(let i=0;i<length;i++)output+=chars[values[i]%chars.length];
+  }catch(e){
+    for(let i=0;i<length;i++)output+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  lastPassword=output;
+  document.getElementById("passwordResult").textContent=output;
 }
-function filterCards(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');
+function copyPassword(){
+  if(!lastPassword){toast("Nejdřív vytvoř heslo.");return}
+  copyText(lastPassword);
 }
+
+/* KOPÍROVÁNÍ */
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>toast("Zkopírováno.")).catch(()=>toast("Kopírování se nepodařilo."));
+  }else{
+    toast("Kopírování není v tomto prohlížeči dostupné.");
+  }
+}
+
+/* POZNÁMKY */
+const notesInput=document.getElementById("notesInput");
+try{notesInput.value=localStorage.getItem("toolbox_notes")||""}catch(e){}
+function saveNotes(){
+  try{
+    localStorage.setItem("toolbox_notes",notesInput.value);
+    document.getElementById("notesStatus").textContent="Poznámky byly uloženy v tomto prohlížeči.";
+    toast("Poznámky uloženy.");
+  }catch(e){
+    document.getElementById("notesStatus").textContent="Uložení se nepodařilo.";
+  }
+}
+
+/* ČASOVAČ */
+let timerSeconds=25*60;
+let timerInterval=null;
+function renderTimer(){
+  const m=Math.floor(timerSeconds/60);
+  const s=timerSeconds%60;
+  document.getElementById("timerDisplay").textContent=
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function startTimer(){
+  if(timerInterval!==null)return;
+  if(timerSeconds<=0)timerSeconds=25*60;
+  timerInterval=setInterval(()=>{
+    if(timerSeconds>0){
+      timerSeconds--;renderTimer();
+    }else{
+      clearInterval(timerInterval);
+      timerInterval=null;
+      toast("Čas vypršel! Dej si krátkou pauzu.");
+    }
+  },1000);
+}
+function pauseTimer(){
+  if(timerInterval!==null){
+    clearInterval(timerInterval);
+    timerInterval=null;
+  }
+}
+function resetTimer(){
+  pauseTimer();
+  timerSeconds=25*60;
+  renderTimer();
+}
+renderTimer();
+
+/* ROZHODOVAČ */
+function chooseOption(){
+  const a=document.getElementById("choiceA").value.trim();
+  const b=document.getElementById("choiceB").value.trim();
+  const result=document.getElementById("choiceResult");
+  if(!a||!b){result.textContent="Vyplň obě možnosti.";return}
+  result.textContent="Vybráno: "+(Math.random()<0.5?a:b);
+}
+
+/* ZMĚNA PÍSMEN */
+function changeCase(mode){
+  const input=document.getElementById("caseInput");
+  const result=document.getElementById("caseResult");
+  const value=mode==="upper"?input.value.toLocaleUpperCase("cs"):input.value.toLocaleLowerCase("cs");
+  result.textContent=value;
+}
+
+/* ČAS A DATUM */
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=
+    now.toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("dateDisplay").textContent=
+    now.toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+updateClock();
+setInterval(updateClock,1000);
 </script>
 </body>
 </html>
